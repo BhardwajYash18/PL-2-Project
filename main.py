@@ -1,23 +1,9 @@
-"""
-main.py
-=======
-FinTrack — Personal Finance Intelligence System
-Entry point with an interactive CLI menu.
-
-Usage
------
-    python main.py [--data-dir PATH]
-
-If ``--data-dir`` is omitted, files are loaded from ``./sample_data/``.
-"""
-
 from __future__ import annotations
 
 import argparse
 import sys
 import os
 
-# Force UTF-8 output on Windows (PowerShell / cmd may default to cp1252)
 if sys.platform == "win32":
     try:
         sys.stdout.reconfigure(encoding="utf-8")  # Python 3.7+
@@ -31,53 +17,9 @@ from fintrack.visualization import ChartGenerator
 from fintrack.report import HealthReporter
 from fintrack.exceptions import InvalidFileFormatError, InsufficientDataError
 
-
-# ---------------------------------------------------------------------------
-# ANSI colour helpers (work on modern Windows terminals / all Unix)
-# ---------------------------------------------------------------------------
-
-RESET = "\033[0m"
-BOLD = "\033[1m"
-CYAN = "\033[96m"
-YELLOW = "\033[93m"
-GREEN = "\033[92m"
-RED = "\033[91m"
-MAGENTA = "\033[95m"
-DIM = "\033[2m"
-
-
 def colour(text: str, code: str) -> str:
     """Wrap text with an ANSI colour code."""
     return f"{code}{text}{RESET}"
-
-
-# ---------------------------------------------------------------------------
-# Banner
-# ---------------------------------------------------------------------------
-
-BANNER = f"""
-{CYAN}{BOLD}
-  ███████╗██╗███╗   ██╗████████╗██████╗  █████╗  ██████╗██╗  ██╗
-  ██╔════╝██║████╗  ██║╚══██╔══╝██╔══██╗██╔══██╗██╔════╝██║ ██╔╝
-  █████╗  ██║██╔██╗ ██║   ██║   ██████╔╝███████║██║     █████╔╝ 
-  ██╔══╝  ██║██║╚██╗██║   ██║   ██╔══██╗██╔══██║██║     ██╔═██╗ 
-  ██║     ██║██║ ╚████║   ██║   ██║  ██║██║  ██║╚██████╗██║  ██╗
-  ╚═╝     ╚═╝╚═╝  ╚═══╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝
-{RESET}  {DIM}Personal Finance Intelligence System  •  v1.0{RESET}
-"""
-
-MENU = f"""
-{YELLOW}{BOLD}  ╔══════════════════════════════════════╗
-  ║           MAIN  MENU                 ║
-  ╠══════════════════════════════════════╣
-  ║  1 │ 📊  Audit (Stats + Outliers)   ║
-  ║  2 │ 📈  Graphs (Pie + Line Chart)  ║
-  ║  3 │ 🏥  Health Report (Export TXT) ║
-  ║  4 │ 🚀  All of the Above           ║
-  ║  5 │ 🚪  Exit                       ║
-  ╚══════════════════════════════════════╝{RESET}
-"""
-
 
 # ---------------------------------------------------------------------------
 # Data loading
