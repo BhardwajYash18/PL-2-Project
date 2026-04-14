@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FinTrack – Personal Finance Intelligence System. Analyze your transactions, detect anomalies, and visualize your financial health." />
+  <title>FinTrack – Personal Finance Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ───────────────────────────── SIDEBAR ───────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">FT</div>
+      <div class="logo-text">
+        <span class="logo-main">FinTrack</span>
+        <span class="logo-sub">Finance Intelligence</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-dashboard" data-section="dashboard">
+        <span class="nav-icon">◈</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-audit" data-section="audit">
+        <span class="nav-icon">◎</span>
+        <span>Audit</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-charts" data-section="charts">
+        <span class="nav-icon">◉</span>
+        <span>Charts</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-report" data-section="report">
+        <span class="nav-icon">◆</span>
+        <span>Health Report</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-status" id="sidebar-status">
+        <span class="status-dot loading" id="status-dot"></span>
+        <span id="status-text">Loading data…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ───────────────────────────── MAIN ──────────────────────────────── -->
+  <main class="main-content" id="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <label class="upload-btn" for="file-input" id="upload-label">
+          <span class="upload-icon">↑</span>
+          Upload Files
+          <input type="file" id="file-input" multiple accept=".csv,.json,.pdf" style="display:none" />
+        </label>
+        <button class="btn-gold" id="reload-btn" title="Reload sample data">↺ Reload</button>
+        <button class="btn-danger" id="clear-btn" title="Clear uploaded data and reset to sample data">✕ Clear Data</button>
+        <div class="tx-badge" id="tx-badge">-- txn</div>
+      </div>
+    </header>
+
+    <!-- UPLOAD PROGRESS -->
+    <div class="upload-bar-wrapper hidden" id="upload-bar-wrapper">
+      <div class="upload-bar">
+        <div class="upload-bar-fill" id="upload-bar-fill"></div>
+      </div>
+      <span class="upload-bar-label" id="upload-bar-label">Uploading…</span>
+    </div>
+
+    <!-- ═══════════════ GLOBAL FILTER TOOLBAR ═══════════════ -->
+    <div class="filter-toolbar" id="filter-toolbar">
+      <div class="filter-toolbar-inner">
+
+        <!-- View Mode Toggle -->
+        <div class="filter-group">
+          <span class="filter-label">View Mode</span>
+          <div class="mode-toggle" id="mode-toggle">
+            <button class="mode-btn active" data-mode="all"     id="mode-btn-all">◈ All Data</button>
+            <button class="mode-btn"        data-mode="range"   id="mode-btn-range">◷ Date Range</button>
+            <button class="mode-btn"        data-mode="monthly" id="mode-btn-monthly">▦ Monthly Report</button>
+            <button class="mode-btn"        data-mode="yearly"  id="mode-btn-yearly">▤ Yearly Report</button>
+          </div>
+        </div>
+
+        <!-- Date Range Pickers (shown only in 'range' mode) -->
+        <div class="filter-group" id="date-range-group" style="display:none; gap: 8px; flex-direction: row; align-items: flex-end;">
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span class="filter-label">From Date</span>
+            <input type="date" class="filter-select" id="start-date" style="padding: 6px; border-radius: 4px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333;" />
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span class="filter-label">To Date</span>
+            <input type="date" class="filter-select" id="end-date" style="padding: 6px; border-radius: 4px; background: rgba(0,0,0,0.5); color: #fff; border: 1px solid #333;" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ─────────── SECTION: DASHBOARD ─────────── -->
+    <section class="section active" id="section-dashboard">
+
+      <div class="section-header">
+        <h2>Overview</h2>
+        <p class="section-sub" id="dashboard-desc">Financial snapshot from your loaded transaction files.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card" id="kpi-income">
+          <div class="kpi-icon income">↑</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Total Income</div>
+            <div class="kpi-value" id="val-income">—</div>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-expenses">
+          <div class="kpi-icon expenses">↓</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Total Expenses</div>
+            <div class="kpi-value" id="val-expenses">—</div>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-balance">
+          <div class="kpi-icon balance">⊕</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Net Balance</div>
+            <div class="kpi-value" id="val-balance">—</div>
+          </div>
+        </div>
+        <div class="kpi-card" id="kpi-score">
+          <div class="kpi-icon score">★</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Health Score</div>
+            <div class="kpi-value" id="val-score">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score bar + quick stats -->
+      <div class="dashboard-bottom">
+
+        <div class="card health-card" id="health-card">
+          <div class="card-header">
+            <h3>Financial Health</h3>
+            <span class="health-label" id="health-label">—</span>
+          </div>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" id="score-bar-fill" style="width:0%"></div>
+          </div>
+          <div class="score-details">
+            <div class="score-detail-item">
+              <span class="detail-label">Daily Burn</span>
+              <span class="detail-value" id="detail-burn">—</span>
+            </div>
+            <div class="score-detail-item">
+              <span class="detail-label">Monthly Burn</span>
+              <span class="detail-value" id="detail-monthly">—</span>
+            </div>
+            <div class="score-detail-item">
+              <span class="detail-label">Savings Runway</span>
+              <span class="detail-value" id="detail-runway">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card files-card" id="files-card">
+          <div class="card-header">
+            <h3>Loaded Files</h3>
+          </div>
+          <ul class="file-list" id="file-list">
+            <li class="file-item muted">No files loaded yet.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- ── MONTHLY TRACK TABLE (mode=monthly only) ── -->
+      <div class="card monthly-track-card hidden" id="monthly-track-card">
+        <div class="card-header">
+          <h3>📅 Monthly Track Record</h3>
+          <span class="muted" id="monthly-track-desc">Income / Expenses / Net per month</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="monthly-track-table">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Transactions</th>
+                <th>Income</th>
+                <th>Expenses</th>
+                <th>Net</th>
+                <th>Top Category</th>
+              </tr>
+            </thead>
+            <tbody id="monthly-track-tbody">
+              <tr><td colspan="6" class="empty-row">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ── YEARLY TRACK TABLE (mode=yearly only) ── -->
+      <div class="card yearly-track-card hidden" id="yearly-track-card">
+        <div class="card-header">
+          <h3>📆 Yearly Track Record</h3>
+          <span class="muted" id="yearly-track-desc">Income / Expenses / Net per year</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="yearly-track-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Transactions</th>
+                <th>Income</th>
+                <th>Expenses</th>
+                <th>Net</th>
+                <th>Top Category</th>
+              </tr>
+            </thead>
+            <tbody id="yearly-track-tbody">
+              <tr><td colspan="6" class="empty-row">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ─────────── SECTION: AUDIT ─────────── -->
+    <section class="section" id="section-audit">
+
+      <div class="section-header">
+        <h2>Statistical Audit</h2>
+        <p class="section-sub">NumPy-powered analysis: mean, std deviation, and Z-score anomaly detection.</p>
+      </div>
+
+      <!-- Audit Filters -->
+      <div class="section-filters" id="audit-filters">
+        <div class="filter-group">
+          <span class="filter-label">Category Filter</span>
+          <select class="filter-select" id="audit-category-select">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <button class="btn-ghost" id="audit-apply-btn">Apply Filter</button>
+      </div>
+
+      <!-- Stats strip -->
+      <div class="stats-strip" id="stats-strip">
+        <div class="stat-chip">
+          <span class="chip-label">Mean Expense</span>
+          <span class="chip-value" id="stat-mean">—</span>
+        </div>
+        <div class="stat-chip">
+          <span class="chip-label">Std Deviation</span>
+          <span class="chip-value" id="stat-std">—</span>
+        </div>
+        <div class="stat-chip">
+          <span class="chip-label">Expense Records</span>
+          <span class="chip-value" id="stat-count">—</span>
+        </div>
+        <div class="stat-chip">
+          <span class="chip-label">Z-score Threshold</span>
+          <span class="chip-value gold">|z| &gt; 2.0</span>
+        </div>
+      </div>
+
+      <!-- Category breakdown table -->
+      <div class="card table-card">
+        <div class="card-header">
+          <h3>Category Breakdown</h3>
+          <span class="audit-filter-badge hidden" id="audit-filter-badge"></span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="cat-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Avg Spend</th>
+                <th>Total Spend</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody id="cat-tbody">
+              <tr><td colspan="4" class="empty-row">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Anomalies table -->
+      <div class="card table-card anomaly-card">
+        <div class="card-header">
+          <h3>⚠ Anomalous Transactions <span class="badge" id="outlier-badge">0</span></h3>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table" id="outlier-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Z-Score</th>
+                <th>Risk</th>
+              </tr>
+            </thead>
+            <tbody id="outlier-tbody">
+              <tr><td colspan="6" class="empty-row">No anomalies detected.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── SECTION: CHARTS ─────────── -->
+    <section class="section" id="section-charts">
+
+      <div class="section-header">
+        <h2>Visual Analytics</h2>
+        <p class="section-sub">Matplotlib charts generated server-side. Click to enlarge.</p>
+      </div>
+
+      <!-- Charts Filters -->
+      <div class="section-filters" id="charts-filters">
+        <div class="filter-group">
+          <span class="filter-label">Domain / Category</span>
+          <select class="filter-select" id="charts-category-select">
+            <option value="all">All Domains</option>
+          </select>
+        </div>
+        <button class="btn-ghost" id="charts-apply-btn">Apply & Refresh Charts</button>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card chart-card" id="pie-card">
+          <div class="card-header">
+            <h3>Spending by Category</h3>
+            <button class="btn-ghost" id="refresh-pie">↺ Refresh</button>
+          </div>
+          <div class="chart-container" id="pie-container">
+            <div class="chart-placeholder" id="pie-placeholder">
+              <div class="spinner"></div>
+              <p>Generating chart…</p>
+            </div>
+            <img id="pie-img" class="chart-img hidden" alt="Spending Pie Chart" />
+          </div>
+        </div>
+
+        <div class="card chart-card" id="line-card">
+          <div class="card-header">
+            <h3>Spending Over Time</h3>
+            <button class="btn-ghost" id="refresh-line">↺ Refresh</button>
+          </div>
+          <div class="chart-container" id="line-container">
+            <div class="chart-placeholder" id="line-placeholder">
+              <div class="spinner"></div>
+              <p>Generating chart…</p>
+            </div>
+            <img id="line-img" class="chart-img hidden" alt="Spending Line Chart" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="lightbox hidden" id="lightbox">
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+          <button class="lightbox-close" id="lightbox-close">✕</button>
+          <img id="lightbox-img" alt="Chart fullscreen" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── SECTION: HEALTH REPORT ─────────── -->
+    <section class="section" id="section-report">
+
+      <div class="section-header">
+        <h2>Health Report</h2>
+        <p class="section-sub">Financial health score, burn rate analysis, and category breakdown.</p>
+      </div>
+
+      <!-- Report Filters -->
+      <div class="section-filters" id="report-filters">
+        <div class="filter-group">
+          <span class="filter-label">Category Focus</span>
+          <select class="filter-select" id="report-category-select">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <button class="btn-ghost" id="report-apply-btn">Apply Filter</button>
+        <span class="filter-note" id="report-filter-note"></span>
+      </div>
+
+      <div class="report-grid">
+
+        <!-- Score card -->
+        <div class="card score-card">
+          <div class="score-ring-wrapper">
+            <svg class="score-ring" viewBox="0 0 120 120" id="score-svg">
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="50"
+                      stroke-dasharray="314 314"
+                      stroke-dashoffset="314"/>
+            </svg>
+            <div class="score-ring-text">
+              <span class="ring-value" id="ring-value">—</span>
+              <span class="ring-label">/ 100</span>
+            </div>
+          </div>
+          <div class="score-card-label" id="score-card-label">—</div>
+          <div class="score-card-sub">Savings-to-Expense Ratio</div>
+        </div>
+
+        <!-- Burn rate card -->
+        <div class="card burn-card">
+          <h3 class="card-title">Burn Rate Analysis</h3>
+          <div class="burn-grid">
+            <div class="burn-item">
+              <div class="burn-icon">☀</div>
+              <div class="burn-data">
+                <div class="burn-label">Daily Burn</div>
+                <div class="burn-value" id="burn-daily">—</div>
+              </div>
+            </div>
+            <div class="burn-item">
+              <div class="burn-icon">◫</div>
+              <div class="burn-data">
+                <div class="burn-label">Monthly Burn</div>
+                <div class="burn-value" id="burn-monthly">—</div>
+              </div>
+            </div>
+            <div class="burn-item">
+              <div class="burn-icon">⬡</div>
+              <div class="burn-data">
+                <div class="burn-label">Current Savings</div>
+                <div class="burn-value" id="burn-savings">—</div>
+              </div>
+            </div>
+            <div class="burn-item">
+              <div class="burn-icon">⏳</div>
+              <div class="burn-data">
+                <div class="burn-label">Savings Runway</div>
+                <div class="burn-value gold" id="burn-runway">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category breakdown -->
+        <div class="card breakdown-card">
+          <div class="card-header">
+            <h3 class="card-title">Category Breakdown</h3>
+            <span class="report-filter-badge hidden" id="report-filter-badge"></span>
+          </div>
+          <!-- Domain spending highlight (shown when category filtered) -->
+          <div class="domain-spotlight hidden" id="domain-spotlight">
+            <div class="domain-spotlight-inner">
+              <span class="domain-spot-label" id="domain-spot-label">Domain</span>
+              <span class="domain-spot-amount" id="domain-spot-amount">—</span>
+              <span class="domain-spot-pct" id="domain-spot-pct">0% of total expenses</span>
+            </div>
+          </div>
+          <div class="breakdown-list" id="breakdown-list">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Export card -->
+        <div class="card export-card">
+          <div class="export-icon">↓</div>
+          <h3 class="card-title">Export Report</h3>
+          <p class="export-sub">Download a comprehensive Financial Health Report as a plain-text file.</p>
+          <button class="btn-gold-large" id="export-btn">Download .txt Report</button>
+          <div class="export-note" id="export-note"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast">
+    <span id="toast-msg">…</span>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

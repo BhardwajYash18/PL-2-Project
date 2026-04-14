@@ -1,0 +1,14 @@
+date,description,amount,category,type
+2024-01-01,Monthly Salary,50000,Income,income
+2024-01-03,Fresh Basket Groceries,-2800,Food,expense
+2024-01-05,City Electric Board,-3200,Utilities,expense
+2024-01-07,Netflix Subscription,-499,Entertainment,expense
+2024-01-10,Dinner at Spice Garden,-1200,Food,expense
+2024-01-12,Petrol Fill-up,-1800,Transport,expense
+2024-01-15,Gym Membership,-1500,Health,expense
+2024-01-18,Weekly Groceries,-2200,Food,expense
+2024-01-20,Internet Bill,-999,Utilities,expense
+2024-01-22,Cafe Coffee Day,-450,Food,expense
+2024-01-25,Monthly Bus Pass,-500,Transport,expense
+2024-01-28,Pharmacy - Medicine,-1200,Health,expense
+2024-01-30,Weekend Grocery Run,-1800,Food,expense

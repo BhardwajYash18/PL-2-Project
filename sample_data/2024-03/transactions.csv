@@ -1,0 +1,14 @@
+date,description,amount,category,type
+01-03-2024,Monthly Salary,50000,Income,income
+02-03-2024,Fresh Basket Groceries,-2500,Food,expense
+04-03-2024,City Electric Board,-3800,Utilities,expense
+06-03-2024,Concert Tickets - Coldplay,-3000,Entertainment,expense
+08-03-2024,Restaurant - Mainland China,-1800,Food,expense
+10-03-2024,Petrol Fill-up,-2000,Transport,expense
+12-03-2024,Mobile Phone Bill,-700,Utilities,expense
+15-03-2024,Weekly Groceries,-3200,Food,expense
+18-03-2024,Hospital Bill,-8000,Health,expense
+20-03-2024,Monthly Bus Pass,-500,Transport,expense
+22-03-2024,Mall Shopping,-5000,Shopping,expense
+25-03-2024,Pharmacy - Medicine,-2000,Health,expense
+29-03-2024,Laptop Purchase - Major Anomaly,-42000,Shopping,expense

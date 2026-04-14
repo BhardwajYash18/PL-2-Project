@@ -1,0 +1,15 @@
+date,description,amount,category,type
+2024-02-01,Monthly Salary,50000,Income,income
+2024-02-01,Freelance Project Payment,15000,Income,income
+2024-02-03,Fresh Basket Groceries,-3100,Food,expense
+2024-02-05,City Electric Board,-3500,Utilities,expense
+2024-02-07,Movie Tickets - PVR,-1200,Entertainment,expense
+2024-02-09,Restaurant - Barbeque Nation,-2000,Food,expense
+2024-02-11,Petrol Fill-up,-2200,Transport,expense
+2024-02-14,Valentine's Day Dinner,-4500,Food,expense
+2024-02-15,Doctor Consultation,-2500,Health,expense
+2024-02-18,Weekly Groceries,-2800,Food,expense
+2024-02-20,Water Bill,-800,Utilities,expense
+2024-02-22,Clothing Shopping,-8000,Shopping,expense
+2024-02-25,Gym Membership,-1500,Health,expense
+2024-02-28,Pharmacy - Medicine,-900,Health,expense

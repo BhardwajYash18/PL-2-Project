@@ -1,0 +1,41 @@
+================================================================
+        FinTrack  -  Financial Health Report
+================================================================
+  Generated     : 12 Apr 2026, 12:24 PM
+  Account       : FinTrack Account
+  Transactions  : 15
+================================================================
+
+  INCOME & EXPENSES
+  ----------------------------------------
+  Total Income   : Rs.   30,000.00
+  Total Expenses : Rs.   20,930.00
+  Net Balance    : Rs.    9,070.00
+
+  FINANCIAL HEALTH SCORE
+  ----------------------------------------
+  Score          : 30.23/100  [[Fair]]
+
+  BURN RATE ANALYSIS
+  ----------------------------------------
+  Daily Burn     : Rs.    268.33
+  Monthly Burn   : Rs.  8,168.07
+  Current Savings: Rs.  9,070.00
+  Runway         : 1.1 month(s)
+
+  CATEGORY BREAKDOWN
+  ----------------------------------------
+  Health                : Rs.  7,600.00   (36.3%)
+  Shopping              : Rs.  5,200.00   (24.8%)
+  Utilities             : Rs.  3,200.00   (15.3%)
+  Entertainment         : Rs.  2,090.00   (10.0%)
+  Food                  : Rs.  1,560.00   (7.5%)
+  Transport             : Rs.  1,280.00   (6.1%)
+
+  RECOMMENDATIONS
+  ----------------------------------------
+  [!]  Savings are limited. Review top-spend categories.
+
+================================================================
+  End of Report - FinTrack v1.0
+================================================================

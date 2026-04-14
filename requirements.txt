@@ -1,0 +1,6 @@
+numpy
+matplotlib
+seaborn
+pdfplumber
+tabulate
+fpdf2

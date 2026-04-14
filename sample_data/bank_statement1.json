@@ -1,0 +1,118 @@
+{
+    "account_holder": "Yash Bhardwaj",
+    "account_number": "XXXXXX1234",
+    "bank_name": "ABC Bank",
+    "branch": "Mumbai Main Branch",
+    "statement_period": {
+        "from": "2026-04-01",
+        "to": "2026-04-30"
+    },
+    "currency": "INR",
+    "opening_balance": 50000,
+    "closing_balance": 64250,
+    "transactions": [
+        {
+            "date": "2026-04-01",
+            "description": "Opening Balance",
+            "type": "balance",
+            "amount": 50000,
+            "balance": 50000
+        },
+        {
+            "date": "2026-04-03",
+            "description": "Salary Credit",
+            "type": "credit",
+            "amount": 60000,
+            "balance": 110000,
+            "mode": "NEFT"
+        },
+        {
+            "date": "2026-04-05",
+            "description": "Grocery Store Purchase",
+            "type": "debit",
+            "amount": 3500,
+            "balance": 106500,
+            "mode": "UPI"
+        },
+        {
+            "date": "2026-04-08",
+            "description": "Electricity Bill Payment",
+            "type": "debit",
+            "amount": 2200,
+            "balance": 104300,
+            "mode": "Online Banking"
+        },
+        {
+            "date": "2026-04-10",
+            "description": "Dining Out",
+            "type": "debit",
+            "amount": 1800,
+            "balance": 102500,
+            "mode": "Card"
+        },
+        {
+            "date": "2026-04-12",
+            "description": "Amazon Purchase",
+            "type": "debit",
+            "amount": 4500,
+            "balance": 98000,
+            "mode": "Card"
+        },
+        {
+            "date": "2026-04-15",
+            "description": "Rent Payment",
+            "type": "debit",
+            "amount": 25000,
+            "balance": 73000,
+            "mode": "Bank Transfer"
+        },
+        {
+            "date": "2026-04-18",
+            "description": "Freelance Payment Received",
+            "type": "credit",
+            "amount": 15000,
+            "balance": 88000,
+            "mode": "UPI"
+        },
+        {
+            "date": "2026-04-20",
+            "description": "Mobile Recharge",
+            "type": "debit",
+            "amount": 799,
+            "balance": 87201,
+            "mode": "UPI"
+        },
+        {
+            "date": "2026-04-22",
+            "description": "Gym Membership",
+            "type": "debit",
+            "amount": 2000,
+            "balance": 85201,
+            "mode": "Auto Debit"
+        },
+        {
+            "date": "2026-04-25",
+            "description": "Movie Tickets",
+            "type": "debit",
+            "amount": 1200,
+            "balance": 84001,
+            "mode": "UPI"
+        },
+        {
+            "date": "2026-04-27",
+            "description": "Fuel Expense",
+            "type": "debit",
+            "amount": 2500,
+            "balance": 81501,
+            "mode": "Card"
+        },
+        {
+            "date": "2026-04-29",
+            "description": "Transfer to Savings",
+            "type": "debit",
+            "amount": 17251,
+            "balance": 64250,
+            "mode": "Internal Transfer"
+        }
+    ]
+}
